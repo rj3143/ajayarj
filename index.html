@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ajayarjunan Productions — Mylanchi (மயிலாஞ்சி)</title>
+  <meta name="description" content="Ajayarjunan Productions — Producer: Dr. Arjunan (Rajapalayam). Film: Mylanchi. Director: Ajayan Bala. Music: Ilaiyaraaja. Cinematography: Chezhiyan." />
+  <style>
+    /* =========================
+       Styles — Ajayarjunan Productions
+       Single-file HTML with bilingual content (English + Tamil)
+       ========================= */
+    :root{
+      --bg:#071226;
+      --card:#0e1622;
+      --muted:#9aa6b2;
+      --accent-gold:#d4af37;
+      --accent-maroon:#7a1f1f;
+      --accent-blue:#175bff;
+      --accent-purple:#8b5cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1200px;
+      --font-sans: 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+      --font-tamil: 'Noto Sans Tamil', 'Lohit Tamil', 'Vijaya';
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font-sans);background:linear-gradient(180deg,#061022 0%, #071226 100%);color:#e8f1f8;padding:18px}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    .wrap{max-width:var(--maxw);margin:0 auto;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:16px;box-shadow:0 8px 36px rgba(0,0,0,0.6)}
+
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:84px;height:84px;border-radius:10px;object-fit:cover}
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:8px;background:transparent;color:var(--muted);text-decoration:none;font-weight:700}
+    .nav-link:hover{background:rgba(255,255,255,0.02);color:#fff}
+
+    .lang-toggle{display:flex;gap:6px}
+    .lang-toggle button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .lang-toggle button.active{background:linear-gradient(90deg,var(--accent-gold),var(--accent-blue));color:#071226;border:none}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px}
+    .hero-left{background:var(--card);padding:18px;border-radius:12px}
+    .hero-right{display:flex;flex-direction:column;gap:12px}
+
+    .title{font-size:28px;margin:6px 0}
+    .tagline{color:var(--muted);margin:8px 0}
+
+    .controls{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:800;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-gold),var(--accent-maroon));color:#071226}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .btn-ws{background:linear-gradient(90deg,#25D366,#1DAE3A);color:#02110b}
+
+    .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .gallery-grid .img-wrap{border-radius:10px;overflow:hidden;background:rgba(255,255,255,0.02);padding:6px}
+
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px}
+    .card{background:var(--card);padding:14px;border-radius:12px}
+    .muted{color:var(--muted)}
+
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .feature{padding:14px;border-radius:12px;min-height:120px;display:flex;flex-direction:column;gap:8px}
+    .feature h3{margin:0}
+    .feature p{margin:0}
+
+    .gold{background:linear-gradient(180deg,rgba(212,175,55,0.95),#ffd87d);color:#071226}
+    .maroon{background:linear-gradient(180deg,rgba(122,31,31,0.95),#ff9b9b);color:#071226}
+    .royal{background:linear-gradient(180deg,#175bff,#7aa6ff);color:#071226}
+    .violet{background:linear-gradient(180deg,#8b5cff,#c9b3ff);color:#071226}
+
+    .video-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+    .video-card{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px}
+    .video-card iframe{width:100%;height:220px;border-radius:8px}
+
+    .about-long{white-space:pre-wrap}
+
+    footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+
+    /* language helpers */
+    .lang-en{display:block}
+    .lang-ta{display:none}
+    .show-ta .lang-en{display:none}
+    .show-ta .lang-ta{display:block}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .video-grid{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(1,1fr)}
+    }
+
+    /* small accessibility helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <header>
+      <div class="brand">
+        <!-- use direct image URLs supplied by user -->
+        <img src="https://i.ibb.co/G4pmmGdK/101802.jpg" alt="Ajayarjunan Productions logo / still">
+        <div>
+          <h1>Ajayarjunan Productions</h1>
+          <div class="subtitle">Producer: Dr. Arjunan — Rajapalayam, Tamil Nadu</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#movie">Movie</a>
+        <a class="nav-link" href="#crew">Crew</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+        <a class="nav-link" href="#videos">Videos</a>
+        <a class="nav-link" href="#contact">Contact</a>
+
+        <div class="lang-toggle" role="tablist" aria-label="Language toggle" style="margin-left:10px">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="title lang-en">AJAYARJUNAN PRODUCTIONS — "MYLANCHI"</div>
+            <div class="title lang-ta" style="font-family:var(--font-tamil)">அஜயர்ஜுனன் புரொடக்‌ஷன்ஸ் — "மயிலாஞ்சி"</div>
+            <div class="tagline lang-en muted">A film produced to introduce new talent, rooted in Tamil tradition and musical heritage.</div>
+            <div class="tagline lang-ta muted tamil" style="font-family:var(--font-tamil)">புதிய திறமைகளை அறிமுகப்படுத்தும், தமிழ்ப் பாரம்பரியம் மற்றும் இசை மரபில் வேர்கொண்ட படம்.</div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted">Contact</div>
+            <div style="font-weight:800;margin-top:6px">+91 87600 33444</div>
+            <a class="btn btn-ws" href="https://wa.me/918760033444" target="_blank" style="display:inline-block;margin-top:8px">WhatsApp</a>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="muted">
+          <strong class="lang-en">Producer:</strong> <span class="lang-en">Dr. Arjunan</span>
+          <strong class="lang-ta tamil">புரொட்யூசர்:</strong> <span class="lang-ta tamil">டாக்டர் அஜயர்ஜுனன்</span>
+        </div>
+
+        <div style="margin-top:12px" class="controls">
+          <a class="btn btn-primary" href="#videos">Watch Audio Launch</a>
+          <a class="btn btn-ghost" href="#movie">About the Movie</a>
+          <a class="btn btn-ghost" href="#crew">Crew</a>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 class="lang-en">About the Producer</h3>
+            <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">புரொட்யூசர் பற்றி</h3>
+            <p class="muted lang-en about-long">Dr. Arjunan is a medical doctor from Rajapalayam with a lifelong passion for cinema. He believes in the power of regional stories and music to connect with audiences.
+
+He founded Ajayarjunan Productions to create films that combine authentic storytelling, strong musical sensibilities, and opportunities for new talent. He is personally involved in script selection, casting auditions, and nurturing behind-the-scenes technicians.
+
+Works: Mylanchi (Producer) — his debut feature under the banner Ajayarjunan Productions.</p>
+
+            <p class="muted lang-ta tamil about-long" style="font-family:var(--font-tamil)">டாக்டர் அஜயர்ஜுனன், ராஜபாளையம் — மருத்துவத் துறையில் இருப்பினும் திரைப்படத் திறனுக்கு மனம் நிறைந்தவர். உள்ளூர்ப் பழக்கங்கள் மற்றும் இசை மூலம் கதையை மையமாகக் கொண்டு திரைப்படங்களை உருவாக்க வேண்டும் என்பதே அவரது நோக்கம்.
+
+அஜயர்ஜுனன் புரொடக்‌ஷன்ஸ் நிறுவலைத் தொடங்கி, கதைகளின் தேர்வு, ஆடிஷன் நடத்தல் மற்றும் தொழில்நுட்பப் பயிற்சிகளில் நேரடியாக பங்கேற்கிறார்.
+
+பணிகள்: மயிலாஞ்சி (தயாரிப்பாளர்) — அவரது முதலாவது முழு நீளத் திரைப்படம்.</p>
+          </div>
+
+          <aside class="card">
+            <h3 class="lang-en">Quick Facts</h3>
+            <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">விரைவு தகவல்கள்</h3>
+            <ul class="muted" style="padding-left:18px;margin-top:8px">
+              <li class="lang-en">Production House: Ajayarjunan Productions</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)">தயாரிப்பு: அஜயர்ஜுனன் புரொடக்‌ஷன்ஸ்</li>
+              <li class="lang-en">Producer: Dr. Arjunan (Rajapalayam)</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)">புரொட்யூசர்: டாக்டர் அஜயர்ஜுனன் (ராஜபாளையம்)</li>
+              <li class="lang-en">Director: Ajayan Bala</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)">இயக்கம்: அஜயன் பாலா</li>
+              <li class="lang-en">Music: Isaignani Ilaiyaraaja</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)">இசை: இசையகன் இளையராஜா</li>
+              <li class="lang-en">Cinematography: Chezhiyan</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)">ஒளிப்பதிவு: செழியன்</li>
+            </ul>
+          </aside>
+        </div>
+
+      </div>
+
+      <aside class="hero-right">
+        <div class="card" id="gallery">
+          <h3 class="lang-en">Production Stills</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">பட நிழல்கள்</h3>
+          <div class="gallery-grid" style="margin-top:10px">
+            <div class="img-wrap"><img src="https://i.ibb.co/G4pmmGdK/101802.jpg" alt="still 101802"></div>
+            <div class="img-wrap"><img src="https://i.ibb.co/v45by9Rv/101800.jpg" alt="still 101800"></div>
+            <div class="img-wrap"><img src="https://i.ibb.co/q3fqBnZD/101794.jpg" alt="still 101794"></div>
+            <div class="img-wrap"><img src="https://i.ibb.co/s46CQ97/101790.jpg" alt="still 101790"></div>
+          </div>
+          <p class="muted" style="margin-top:8px">Click any image to enlarge.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="lang-en">Contact</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">தொடர்பு</h3>
+          <div style="margin-top:8px">
+            <div class="muted">WhatsApp / Phone</div>
+            <div style="font-weight:800;margin-top:6px">+91 87600 33444</div>
+            <a class="btn btn-ws" href="https://wa.me/918760033444" target="_blank" style="display:inline-block;margin-top:8px">Message on WhatsApp</a>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- FEATURES (colored highlights) -->
+    <section>
+      <h2 style="margin-top:18px">Features / Highlights</h2>
+      <div class="features">
+        <div class="feature gold">
+          <h3 class="lang-en">Musical Heritage</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">இசை மரபு</h3>
+          <p>Collaboration with Isaignani Ilaiyaraaja ensures songs and background score that are timeless — blending folk textures with orchestral arrangements.</p>
+        </div>
+
+        <div class="feature maroon">
+          <h3 class="lang-en">Introduce New Talents</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">புதிய திறமைகள்</h3>
+          <p>Dedicated audition programs, short film mentorship and production support aimed at discovering actors, writers and technicians from small towns.</p>
+        </div>
+
+        <div class="feature royal">
+          <h3 class="lang-en">Regional Storytelling</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">பாரம்பரியக் கதைகள்</h3>
+          <p>Stories rooted in Rajapalayam and south Tamil culture — authentic locations and characters with emotional resonance.</p>
+        </div>
+
+        <div class="feature violet">
+          <h3 class="lang-en">Technical Excellence</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">தொழில்நுட்ப சிறப்பு</h3>
+          <p>Experienced crew including Chezhiyan (cinematography) bringing festival-quality framing and natural lighting techniques.</p>
+        </div>
+
+        <div class="feature gold">
+          <h3 class="lang-en">Transparent Collaboration</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">தெளிவான ஒத்துழைப்பு</h3>
+          <p>Open production diaries, clear contracts and respectful working conditions for cast and crew.</p>
+        </div>
+
+        <div class="feature maroon">
+          <h3 class="lang-en">Community Engagement</h3>
+          <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">சமூக பங்கேற்பு</h3>
+          <p>Local workshops and screenings to involve the community and encourage local artists to participate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIE DETAILS -->
+    <section id="movie" style="margin-top:18px">
+      <div class="card">
+        <h2 class="lang-en">About the Movie — Mylanchi</h2>
+        <h2 class="lang-ta tamil" style="font-family:var(--font-tamil)">படம் பற்றி — மயிலாஞ்சி</h2>
+
+        <p class="muted lang-en about-long">
+"Mylanchi" is a character-driven rural drama that explores family, tradition, and the healing power of music. Set against the landscapes of south Tamil Nadu, the film follows the journey of a young protagonist (played by Sriram) whose life becomes entwined with village customs, an old musical tradition, and a community facing change.
+
+The narrative unfolds through moments of quiet observation, musical passages composed by Isaignani Ilaiyaraaja, and intimate performances captured by cinematographer Chezhiyan. The film balances lyrical visuals with human stories, seeking to honour local textures while telling a universal tale about belonging.
+        </p>
+
+        <p class="muted lang-ta tamil about-long" style="font-family:var(--font-tamil)">
+"மயிலாஞ்சி" என்பது குடும்பம், பாரம்பரியம் மற்றும் இசையின் மருத்துவ சக்தியை ஆராயும் கிராமிய நுணுக்கம் கொண்ட கதையாகும். தென் தமிழ்நாட்டின் இயற்கையான சூழலில் அமைந்த இந்தக் கதை, கதாநாயகன் (ஸ்ரீரம்) வாழ்க்கை கிராமப் பழக்கங்கள், பழமையான இசைக் கலாச்சாரம் மற்றும் மாற்றத்தைக் கண்டு கொண்ட சமூகத்துடன் எப்படி ஒலிக்கிறதென்பதை பின்தொடர்கிறது.
+
+இயக்கப்படத்தில் இளையராஜாவின் அமைப்பான இசைகள், செழியனின் ஒளிப்பதிவு மற்றும் நடிப்பு ஒவ்வொன்றும் கதையின் உணர்வுகளை எளிமையாக வெளிப்படுத்துகிறது. உள்ளூர் தனித்தன்மையையும் மன்றமடந்து பேசக்கூடிய மனிதக் கதையையும் இணைத்துக் காட்டுவதே நோக்கம்.
+        </p>
+
+        <div class="sep" style="height:1px;background:rgba(255,255,255,0.03);margin:14px 0;border-radius:4px"></div>
+
+        <h3 class="lang-en">Storyline (short)</h3>
+        <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">கதை சுருக்கம்</h3>
+        <p class="muted lang-en">A young man returns to his native village and rediscovers an almost-forgotten musical ritual that reconnects the community. The film follows his attempts to protect the tradition while negotiating modern pressures and personal loss.</p>
+        <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">ஒரு இளைஞன் தனது சொந்த கிராமத்திற்கு திரும்பி மறைந்திருந்த ஒரு இசைக் கலாச்சாரத்தை மீண்டும் கண்டுபிடிக்கிறார். சமுதாயத்தை மீண்டும் இணைக்கும் முயற்சிகளில் அவன் எதிர்கொள்ளும் சவால்கள் மற்றும் நகைகளைக் குறித்து படம் ஆழமாகக் காண்பிக்கிறது.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div>
+            <h4 class="lang-en">Technical Notes</h4>
+            <p class="muted lang-en">Cinematography focuses on natural light, close faces and village textures. Sound design respects live-recorded folk instruments blended with orchestral undercurrents.</p>
+            <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">ஒளிப்பதிவு இயற்கை ஒளியில், நெருக்கமான முகக் கட்சிகள் மற்றும் கிராமத் தோற்றங்களை மையமாகக் கொண்டது. சவுண்ட் டிசைன் நாட்டுப்புற இசையை ஆர்கெஸ்ட்ரா உணர்வுகளுடன் இணைக்கும் விதமாக அமைக்கப்பட்டுள்ளது.</p>
+          </div>
+
+          <div>
+            <h4 class="lang-en">Cast & Crew</h4>
+            <ul class="muted" style="padding-left:18px">
+              <li class="lang-en"><strong>Producer:</strong> Dr. Arjunan</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)"><strong>புரொட்யூசர்:</strong> டாக்டர் அஜயர்ஜுனன்</li>
+              <li class="lang-en"><strong>Director:</strong> Ajayan Bala</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)"><strong>இயக்கம்:</strong> அஜயன் பாலா</li>
+              <li class="lang-en"><strong>Music:</strong> Isaignani Ilaiyaraaja</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)"><strong>இசை:</strong> இசையகன் இளையராஜா</li>
+              <li class="lang-en"><strong>Cinematography:</strong> Chezhiyan</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)"><strong>ஒளிப்பதிவு:</strong> செழியன்</li>
+              <li class="lang-en"><strong>Hero:</strong> Sriram</li>
+              <li class="lang-ta tamil" style="font-family:var(--font-tamil)"><strong>நடிகர்:</strong> ஸ்ரீரம்</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREW DETAILS -->
+    <section id="crew" style="margin-top:18px">
+      <div class="card">
+        <h2 class="lang-en">Crew & Creative Notes</h2>
+        <h2 class="lang-ta tamil" style="font-family:var(--font-tamil)">தொழில்துறை மற்றும் படைப்பாற்றல் குறிப்புகள்</h2>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div>
+            <h3 class="lang-en">Director — Ajayan Bala</h3>
+            <p class="muted lang-en">Ajayan Bala is known for character driven stories that are intimate and observational. For "Mylanchi" he emphasized natural performances and long, unbroken takes where emotion could breathe.</p>
+            <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">அஜயன் பாலா சிறு கதாபாத்திரங்களையும் அதிரடி கருத்துக்களையும் மையமாகக் கொண்ட வர்ணனைக்குச் சிறப்பு. "மயிலாஞ்சி"-இல் இயல்பான நடிப்பு மற்றும் நீண்ட ஒரே ஷாட் நோக்கப்படுத்தப்பட்டிருக்கிறது.</p>
+          </div>
+
+          <div>
+            <h3 class="lang-en">Cinematographer — Chezhiyan</h3>
+            <p class="muted lang-en">Chezhiyan's work is intimate and textural. He uses practical light sources, warm highlights and soft color palettes to ground characters in their surroundings.</p>
+            <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">செழியனின் படப்பிடிப்பு நெருக்கமான மற்றும் பளபளப்பான மேம்பாட்டிற்கு பெயர் பெற்றது. இயல்பான ஒளி மற்றும் நெகிழ்ந்த நிறங்கள் மூலம் கதை நிச்சயமாகத் தோன்றுகிறது.</p>
+          </div>
+        </div>
+
+        <div class="sep" style="height:1px;background:rgba(255,255,255,0.03);margin:12px 0;border-radius:4px"></div>
+
+        <div>
+          <h3 class="lang-en">Music Director — Isaignani Ilaiyaraaja</h3>
+          <p class="muted lang-en">Ilaiyaraaja's signature melodic sensibility and orchestral expertise add an emotional spine to the film. In "Mylanchi" he weaves folk rhythms with sweeping strings to create songs that are both intimate and cinematic.</p>
+          <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">இளையராஜாவின் இசை உணர்வு மற்றும் ஆர்கெஸ்ட்ராவின் திறமை கதிரினை இப்படத்திற்கு கூட்டு செய்கிறது. "மயிலாஞ்சி"-இல் நாட்டுப்புறத் தாளங்களும் விரிவான ஸ்ட்ரிங்க்களும் இணைந்து உணர்ச்சியான பாடல்களை உருவாக்குகின்றன.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIDEOS (Teaser, Audio Launch, Song) -->
+    <section id="videos" style="margin-top:18px">
+      <h2>Videos</h2>
+      <div class="video-grid">
+        <div class="video-card card">
+          <h4 class="lang-en">Teaser</h4>
+          <h4 class="lang-ta tamil" style="font-family:var(--font-tamil)">டீசர்</h4>
+          <!-- teaser: https://www.youtube.com/watch?v=r-c5ooWEBss -->
+          <iframe src="https://www.youtube.com/embed/r-c5ooWEBss" title="Mylanchi Teaser" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p class="muted" style="margin-top:8px">Watch the official teaser on YouTube.</p>
+        </div>
+
+        <div class="video-card card">
+          <h4 class="lang-en">Audio Launch</h4>
+          <h4 class="lang-ta tamil" style="font-family:var(--font-tamil)">இசை வெளியீடு</h4>
+          <!-- audio launch: https://www.youtube.com/watch?v=sMmrStTwbmw -->
+          <iframe src="https://www.youtube.com/embed/sMmrStTwbmw" title="Mylanchi Audio Launch" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p class="muted" style="margin-top:8px">Official audio launch stream — click to play.</p>
+        </div>
+
+        <div class="video-card card">
+          <h4 class="lang-en">Featured Song</h4>
+          <h4 class="lang-ta tamil" style="font-family:var(--font-tamil)">பாடல்</h4>
+          <!-- song: https://www.youtube.com/watch?v=EGrpekFdQlA -->
+          <iframe src="https://www.youtube.com/embed/EGrpekFdQlA" title="Mylanchi Song" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <p class="muted" style="margin-top:8px">Listen to one of the key songs from the film.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO: background theme with unmute control -->
+    <section style="margin-top:18px">
+      <div class="card">
+        <h3 class="lang-en">Website Theme Music</h3>
+        <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">தள இசை</h3>
+        <p class="muted lang-en">A soft instrumental theme will autoplay muted (due to browser policies). Use the controls to unmute and enjoy the theme music.</p>
+        <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">உலாவரின் விதிகளின் படி தள இசை முதலில் மியூட் செய்யப்பட்டு இயங்கும். ஒலி கேட்க பட்டையில் மியூட்டைத்தொடக்கத்தை மாற்றவும்.</p>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+          <audio id="bg-audio" src="" preload="auto" loop autoplay muted></audio>
+          <button class="btn btn-ghost" id="play-theme">Play Theme (Unmute)</button>
+          <small class="muted">If you prefer no music, simply keep it muted.</small>
+        </div>
+
+        <div style="margin-top:10px" class="muted">
+          <em class="lang-en">Note:</em> If you want me to include a specific instrumental file (MP3), upload it and I will embed it here so it streams from the site.
+          <em class="lang-ta tamil" style="font-family:var(--font-tamil)">குறிப்பு: நீங்கள் പ്രത്യേക mp3 கோப்பை பகிர்ந்தால், அதை இங்கே பொருத்தி தளத்தில் கேட்கக் கொள்ளலாம்.</em>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRESS / PRODUCER VISION & MISSION -->
+    <section style="margin-top:18px">
+      <div class="card">
+        <h2 class="lang-en">Producer's Vision & Mission</h2>
+        <h2 class="lang-ta tamil" style="font-family:var(--font-tamil)">புரொட்யூசரின் நோக்கு மற்றும் குறிக்கோள்</h2>
+
+        <h3 class="lang-en">Vision</h3>
+        <p class="muted lang-en about-long">To build a production house that consistently creates soulful Tamil cinema rooted in music and local stories — where new artists are trained and supported to become the next generation of storytellers.</p>
+
+        <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">நோக்கு</h3>
+        <p class="muted lang-ta tamil about-long">இசை மற்றும் உள்ளூர் கதைகளில் வேர்ந்த, உணர்ச்சிவாய்ந்த தமிழ்ப் படங்களைத் தொடர்ந்து உருவாக்கும் ஒரு புரொடக்‌ஷன் நிறுவலை உருவாக்குவது — அங்குள்ள புதிய திறமைகளுக்கு பயிற்சி வழங்குதல் மற்றும் நீண்ட கால ஆதரவினை வழங்குதல்.</p>
+
+        <h3 class="lang-en">Mission</h3>
+        <ol class="muted" style="padding-left:18px">
+          <li class="lang-en">Discover and mentor new acting and technical talent from small towns.</li>
+          <li class="lang-en">Create films where music is a storytelling partner, not just an accessory.</li>
+          <li class="lang-en">Maintain transparent, ethical production practices and fair contracts.</li>
+        </ol>
+
+        <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">குறிக்கோள்</h3>
+        <ol class="muted" style="padding-left:18px">
+          <li class="lang-ta tamil">சிறு நகரங்களில் இருந்து புதிய நடிகர் மற்றும் தொழில்நுட்பத் திறமைகளை கண்டுபிடித்து பயிற்சி வழங்குதல்.</li>
+          <li class="lang-ta tamil">இசை கதை சொல்லலின் துணையாக செயல்படும் படங்களை உருவாக்குதல்.</li>
+          <li class="lang-ta tamil">தெளிவான மற்றும் நீதிமயமான தயாரிப்பு நடைமுறைகள் மற்றும் ஒப்பந்தங்கள் உருவாக்குதல்.</li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- MEDIA KIT / DOWNLOADS placeholder -->
+    <section style="margin-top:18px">
+      <div class="card">
+        <h3 class="lang-en">Press & Media Kit</h3>
+        <h3 class="lang-ta tamil" style="font-family:var(--font-tamil)">பத்திரிகையாளர்களுக்கான கிட்</h3>
+        <p class="muted lang-en">High-resolution posters and production stills are available upon request. Please contact via WhatsApp for the media kit.</p>
+        <p class="muted lang-ta tamil" style="font-family:var(--font-tamil)">உயர் தீர்மான போஸ்டர்கள் மற்றும் பட நிழல்கள் கோரிக்கைக்குத் தயாராக உள்ளன. மீடியா கிட் பெற வாட்ஸ்‌அப் மூலம் தொடர்பு கொள்ளவும்.</p>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <a class="btn btn-ghost" href="#gallery">View Gallery</a>
+          <a class="btn btn-ws" href="https://wa.me/918760033444" target="_blank">Request Media Kit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        <strong>Ajayarjunan Productions</strong>
+        <div class="muted">Producer: Dr. Arjunan • Rajapalayam</div>
+      </div>
+      <div style="text-align:right">
+        <small class="muted">Contact: +91 87600 33444 • <a href="https://wa.me/918760033444" style="color:inherit">WhatsApp</a></small>
+        <div class="muted" style="margin-top:6px">Videos: Teaser, Audio Launch & Songs embedded from YouTube.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Language toggle
+    function setLang(lang){
+      const page = document.getElementById('page');
+      document.getElementById('btn-en').classList.remove('active');
+      document.getElementById('btn-ta').classList.remove('active');
+      if(lang === 'ta'){
+        page.classList.add('show-ta');
+        document.getElementById('btn-ta').classList.add('active');
+      } else {
+        page.classList.remove('show-ta');
+        document.getElementById('btn-en').classList.add('active');
+      }
+    }
+
+    // Image click to modal
+    document.addEventListener('click', (e)=>{
+      const target = e.target;
+      if(target.tagName === 'IMG' && target.closest('#gallery')){
+        openModal(target.src, target.alt || 'Image');
+      }
+    });
+    function openModal(src, alt){
+      const modal = document.createElement('div');
+      modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.width='100%';modal.style.height='100%';modal.style.background='rgba(0,0,0,0.85)';modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.zIndex=9999;
+      modal.innerHTML = '<div style="max-width:90%;max-height:90%;"><img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:8px;display:block"/><div style="color:#fff;text-align:center;margin-top:8px">'+alt+'</div></div>';
+      modal.addEventListener('click', ()=> document.body.removeChild(modal));
+      document.body.appendChild(modal);
+    }
+
+    // Background theme music control
+    const audioEl = document.getElementById('bg-audio');
+    // No default file provided. Keep empty so browsers don't preload remote music unexpectedly.
+    // When user uploads a file or provides a URL, set audioEl.src = 'path/to/file.mp3'
+
+    document.getElementById('play-theme').addEventListener('click', ()=>{
+      try{
+        if(audioEl.paused){
+          // unmute & play
+          audioEl.muted = false;
+          // if no src set, use a soft placeholder generated tone via WebAudio (lightweight) to comply with no external file
+          if(!audioEl.src){
+            // create a short soft synth using WebAudio API
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = 220;
+            g.gain.value = 0.0005; // very soft
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start();
+            // stop after 6 seconds
+            setTimeout(()=>{ o.stop(); ctx.close(); }, 6000);
+            alert('Playing a short sample theme. To include a full theme file, upload an MP3 and I will embed it.');
+          } else {
+            audioEl.play();
+          }
+        } else {
+          audioEl.pause();
+        }
+      }catch(err){
+        console.warn('Audio play failed', err);
+      }
+    });
+
+    // On load, simple locale detection
+    (function(){
+      const lang = (navigator.language || 'en').toLowerCase();
+      if(lang.startsWith('ta')) setLang('ta');
+      else setLang('en');
+    })();
+
+  </script>
+</body>
+</html>
